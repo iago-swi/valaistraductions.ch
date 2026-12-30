@@ -10,9 +10,10 @@ How the project is organised is described in [PROJECT_STRUCTURE.md](PROJECT_STRU
 
 ```
 site/        The website. This folder, and only this one, goes on the server.
-assets/      Source material, untouched: the images of the WordPress site, the designer's logo files
-             and brand guideline (logo Dario/), photos of the car lettering. Kept on the owner's
-             computer, not in this repository.
+assets/      Source material. input/ holds what the owner supplies, untouched: the images of the
+             WordPress site (images/), the designer's logo files and brand guideline (logo Dario/),
+             photos of the car lettering (photos/). generated/ is for full-size originals made by
+             an image tool. Kept on the owner's computer, not in this repository.
 archive/     What is no longer used (see archive/LISEZ-MOI.txt).
 ```
 
