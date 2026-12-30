@@ -1,0 +1,68 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/fr/index.html"
+        ],
+        "createdAt": "2026-12-24T16:25:13.024Z",
+        "reason": "Claude, 2026-12-24: full-width grey band; its text is inset by the .wrap child (side padding) and by padding var(--space); the tool's real-browser scan of the same page reports nothing"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/fr/a-propos.html"
+        ],
+        "createdAt": "2026-12-24T16:25:13.253Z",
+        "reason": "Claude, 2026-12-24: full-width grey band; its text is inset by the .wrap child (side padding) and by padding var(--space); the tool's real-browser scan of the same page reports nothing"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/en/index.html"
+        ],
+        "createdAt": "2026-12-24T16:25:13.549Z",
+        "reason": "Claude, 2026-12-24: full-width grey band; its text is inset by the .wrap child (side padding) and by padding var(--space); the tool's real-browser scan of the same page reports nothing"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/en/about.html"
+        ],
+        "createdAt": "2026-12-24T16:25:13.753Z",
+        "reason": "Claude, 2026-12-24: full-width grey band; its text is inset by the .wrap child (side padding) and by padding var(--space); the tool's real-browser scan of the same page reports nothing"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/de/index.html"
+        ],
+        "createdAt": "2026-12-24T16:25:14.013Z",
+        "reason": "Claude, 2026-12-24: full-width grey band; its text is inset by the .wrap child (side padding) and by padding var(--space); the tool's real-browser scan of the same page reports nothing"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "site/de/ueber-mich.html"
+        ],
+        "createdAt": "2026-12-24T16:25:14.236Z",
+        "reason": "Claude, 2026-12-24: full-width grey band; its text is inset by the .wrap child (side padding) and by padding var(--space); the tool's real-browser scan of the same page reports nothing"
+      },
+      {
+        "rule": "overused-font",
+        "value": "lato",
+        "createdAt": "2026-12-24T17:06:26.841Z",
+        "reason": "Brand font: the owner's logo guideline (assets/logo Dario/version finale/Valaistraductions_guideline.pdf) says 'Polices a utiliser: Lato', and the font files come from his assets"
+      }
+    ]
+  }
+}

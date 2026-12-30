@@ -1,0 +1,26 @@
+ARCHIVE — valaistraductions.ch
+==============================
+
+Ce dossier garde ce qui ne sert plus. Le projet fonctionne si on le supprime.
+
+
+2026-11-version-sombre/
+-----------------------
+Première tentative de remplacement du site WordPress, faite en novembre 2026
+et abandonnée le 24 décembre 2026.
+
+Un site statique en trois langues (français, anglais, allemand), sombre, avec
+une grande scène de montagne animée au défilement et des photographies
+générées. Il s'éloignait trop du site d'origine : ni les mêmes images, ni la
+même mise en page, ni le même contenu.
+
+Contenu :
+  index.html, 404.html, .htaccess, contact.php   pages et réglages à la racine
+  fr/  en/  de/                                  les pages par langue
+  css/  js/  images/  assets/                    styles, scripts, images, favicons
+  docs/screenshots/                              captures d'écran de cette version
+  scrollcraft/                                   atelier de conception : brief,
+                                                 prototype, images générées
+
+Pour la revoir : lancer « php -S localhost:8125 » dans ce dossier, puis ouvrir
+http://localhost:8125 dans un navigateur.
