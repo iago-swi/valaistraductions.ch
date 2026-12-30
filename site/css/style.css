@@ -108,6 +108,8 @@ p, dd, li { text-wrap: pretty; }
 
 h1 { font-size: clamp(2.4rem, 3.6vw + 1.2rem, 4.5rem); line-height: 1.04; letter-spacing: -0.018em; }
 .hero h1 { font-size: clamp(2.75rem, 5vw + 1.3rem, 5.75rem); line-height: 1; }
+/* Téléphone : le slogan tient sur deux lignes, dans les trois langues */
+@media (max-width: 30rem) { .hero h1 { font-size: clamp(1.5rem, 9.3vw, 2.75rem); line-height: 1.06; } }
 h2 { font-size: clamp(2.1rem, 2.6vw + 1.3rem, 3.5rem); line-height: 1.06; letter-spacing: -0.014em; }
 h3 { font-size: clamp(1.5rem, 0.8vw + 1.3rem, 1.95rem); line-height: 1.18; }
 

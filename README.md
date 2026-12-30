@@ -14,6 +14,7 @@ assets/      Source material. input/ holds what the owner supplies, untouched: t
              WordPress site (images/), the designer's logo files and brand guideline (logo Dario/),
              photos of the car lettering (photos/). generated/ is for full-size originals made by
              an image tool. Kept on the owner's computer, not in this repository.
+social-media/ Texts and pictures for the Facebook page (facebook/). Does not go on the server.
 archive/     What is no longer used (see archive/LISEZ-MOI.txt).
 ```
 
