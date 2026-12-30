@@ -2,7 +2,7 @@
 
 Site for [Valais Traductions](https://www.valaistraductions.ch) — Philippe Noth, freelance translator (German and English into French) in Guttet, Valais, Switzerland.
 
-Static, in three languages (French, English, German), with no framework and no build step: HTML, one stylesheet, one small script, and one PHP script for the contact form. It replaces the former WordPress site and keeps its look: the logo, the black and grey mountain skyline with its small Swiss flag, the photographs, white, black and the red of the Valais.
+Static, in three languages (French, English, German), with no framework and no build step: HTML, one stylesheet, a few small scripts, and one PHP script for the contact form. It replaces the former WordPress site and keeps its look: the logo, the black and grey mountain skyline with its small Swiss flag, the photographs, white, black and the red of the Valais.
 
 ## Folders
 
@@ -32,12 +32,13 @@ de/             index.html  stilblueten.html  ueber-mich.html kontakt.html  impr
 css/style.css   All styles; colours, fonts and sizes are at the top
 js/script.js    Skyline movement on scroll, screenshot zoom, contact form
 js/langue.js    Used by index.html only: picks the language when the site runs without .htaccess
+js/mesure.js    Google Analytics, loaded only if the visitor agrees: consent banner, "Cookies" link
 fonts/          EB Garamond, Lato (regular, semibold, italic) and a one-character font for the
                 French thin no-break space, all served from the site itself
 images/         Logo (vector), skyline, flag and bouquetin, photographs, bloopers screenshots
 ```
 
-The same page exists in each language folder. A change to a text, to the header or to the footer has to be made in all three. The footer of every page carries the version (`valaistraductions.ch vX.Y.Z, YYYY`), and so does the address of the stylesheet and of the script (`style.css?v=X.Y.Z`).
+The same page exists in each language folder. A change to a text, to the header or to the footer has to be made in all three. The footer of every page carries the version (`valaistraductions.ch vX.Y.Z, YYYY`), and so do the addresses of the stylesheet and of the scripts (`style.css?v=X.Y.Z`).
 
 ## Design
 
@@ -47,6 +48,7 @@ The same page exists in each language folder. A change to a text, to the header 
 - **Type.** EB Garamond for titles and introductions, Lato (the font of the brand guideline) for running text. `fonts/espace-fine.woff2` holds a single character: the thin no-break space that French puts before `?`, `!`, `;` and `:` and inside « ». Lato's own is as wide as a normal space.
 - **Photographs.** The service, assignment and bloopers photographs are the stock images of the old site. The four "Fields" photographs on the home page (`images/domaine-*.webp`) were generated for the November 2026 attempt and are reused from the archive. The book photograph on the "About" page (`images/livres.webp`) comes from noth.ch.
 - **Contact.** E-mail is the main channel (`contact@valaistraductions.ch`). The phone number only appears inside the postal address.
+- **Audience measurement.** Google Analytics 4, loaded by `js/mesure.js` only after the visitor agrees in a banner at the bottom of the page. The choice is kept six months in the visitor's browser and can be changed with the "Cookies" link of the footer; a browser that asks not to be tracked counts as a refusal. The measurement ID is the constant `ID` at the top of that file: if it is emptied, there is no banner and no measurement, and the legal notice has to lose its section on the measurement.
 
 ## Running locally
 
@@ -62,9 +64,9 @@ Copy the **contents** of `site/` to the web root of an Apache host with PHP. Not
 
 The contact form sends to `contact@valaistraductions.ch` (`MAIL_TO` at the top of `site/contact.php`). Before going live, check `MAIL_FROM` just below it: it must be an address of the hosting domain. The form stops sending after 10 messages in an hour or 40 in a day (`MAX_PER_HOUR` and `MAX_PER_DAY`, same place) and then shows the e-mail address instead; it counts sending times only, in the server's temporary folder. Doubtful messages (trap field filled, or sent within three seconds) may use only half of these places.
 
-`site/.htaccess` sends every visitor to `https://www.valaistraductions.ch`. After an upload, check that `http://valaistraductions.ch` arrives there and that the pages still open: a mistake in these rules can make the whole site unreachable. The two rules answer with a temporary redirect (302) until they have been checked on the host; then they should become permanent (301).
+`site/.htaccess` sends every visitor to `https://www.valaistraductions.ch`. After an upload, check that `http://valaistraductions.ch` arrives there and that the pages still open: a mistake in these rules can make the whole site unreachable. The two rules are permanent redirects (301), checked on the host on 30 December 2026. Browsers remember a 301 for good: before changing these rules, go back to 302 until the new ones are checked.
 
-The legal notice says that the site and the mailbox are hosted in Switzerland by Infomaniak. If the host or the mail provider changes, that page has to be updated in the three languages.
+The legal notice says that the site and the mailbox are hosted in Switzerland by Infomaniak. If the host or the mail provider changes, that page has to be updated in the three languages. It also describes the audience measurement (Google Analytics, cookies valid thirteen months, choice kept six months, advertising features off): if `js/mesure.js` or the settings of the Google Analytics property change, that section has to follow.
 
 `.htaccess` redirects the old WordPress addresses (`/about/`, `/fr/a-propos/`, the blog posts, …) to their new place, so existing links and search results keep working.
 

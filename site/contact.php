@@ -151,7 +151,7 @@ if (!in_array($result, ['ok', 'error', 'check'], true)) {
 <meta name="robots" content="noindex">
 <title>Valais Traductions</title>
 <link rel="icon" href="images/favicon.ico" sizes="any">
-<link rel="stylesheet" href="css/style.css?v=2.0.1">
+<link rel="stylesheet" href="css/style.css?v=2.1.0">
 </head>
 <body>
 <header class="masthead">

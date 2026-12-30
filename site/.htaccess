@@ -15,16 +15,17 @@ RewriteBase /
 #    de trop le rendrait inaccessible (boucle sans fin) : d'où cette prudence.
 # 2. Sans « www », vers l'adresse avec « www ».
 #
-# 302 pour la première mise en ligne : un navigateur retient un 301 pour toujours, même
-# faux. À passer en 301 une fois les quatre adresses vérifiées sur le serveur.
+# Vérifié sur le serveur le 30 décembre 2026 (les quatre adresses, sans boucle) : les deux
+# redirections sont donc permanentes (301). Un navigateur retient un 301 pour toujours :
+# avant de modifier ces règles, repasser en 302 le temps de les vérifier.
 RewriteCond %{HTTP_HOST} ^(www\.)?valaistraductions\.ch(:\d+)?$ [NC]
 RewriteCond %{HTTPS} !=on
 RewriteCond %{REQUEST_SCHEME} !=https
 RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
-RewriteRule ^ https://www.valaistraductions.ch%{REQUEST_URI} [R=302,L]
+RewriteRule ^ https://www.valaistraductions.ch%{REQUEST_URI} [R=301,L]
 
 RewriteCond %{HTTP_HOST} ^valaistraductions\.ch(:\d+)?$ [NC]
-RewriteRule ^ https://www.valaistraductions.ch%{REQUEST_URI} [R=302,L]
+RewriteRule ^ https://www.valaistraductions.ch%{REQUEST_URI} [R=301,L]
 
 # ── Langue du visiteur (page d'entrée seulement : / et /index.html) ──────────
 # Navigateur en français → /fr/ ; en allemand → /de/ ; tous les autres → /en/.
@@ -65,11 +66,13 @@ ErrorDocument 404 /404.html
   Header set Referrer-Policy "strict-origin-when-cross-origin"
   # Pour les pages seulement (pas pour les images ni les polices) :
   # - le navigateur ne charge et n'exécute que ce qui vient du site lui-même
-  #   (« data: » pour l'étoile dessinée dans style.css) ;
+  #   (« data: » pour l'étoile dessinée dans style.css), à une exception près : Google
+  #   Analytics, que js/mesure.js ne charge qu'avec l'accord du visiteur. Les adresses
+  #   admises sont celles que Google indique pour Analytics sans fonctions publicitaires ;
   # - le site ne peut pas être affiché dans le cadre d'un autre site ;
   # - caméra, micro et position ne sont jamais demandés.
   <FilesMatch "\.(html|php)$">
-    Header set Content-Security-Policy "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Header set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com; img-src 'self' data: https://www.googletagmanager.com https://*.google-analytics.com; connect-src 'self' https://www.googletagmanager.com https://*.google-analytics.com https://*.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
     Header set X-Frame-Options "DENY"
     Header set Permissions-Policy "camera=(), microphone=(), geolocation=()"
   </FilesMatch>
@@ -78,8 +81,8 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 # ── Cache du navigateur ──────────────────────────────────────────────────────
-# Les pages appellent style.css?v=X.Y.Z et script.js?v=X.Y.Z : à chaque version, le
-# navigateur recharge donc ces deux fichiers sans attendre la fin du délai ci-dessous.
+# Les pages appellent style.css?v=X.Y.Z, script.js?v=X.Y.Z et mesure.js?v=X.Y.Z : à chaque
+# version, le navigateur recharge donc ces fichiers sans attendre la fin du délai ci-dessous.
 <IfModule mod_expires.c>
   ExpiresActive On
   ExpiresByType image/webp "access plus 1 month"
