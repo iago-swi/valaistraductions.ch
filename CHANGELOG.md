@@ -2,6 +2,21 @@
 
 Newest first. The rules are in [VERSIONING.md](VERSIONING.md).
 
+## 2.2.0 — 2026-12-30
+
+### Changed
+
+- The home page has a new slogan, in the three languages: "Translated with AI? Let me check the French.", « Traduit avec l'IA ? Je vérifie le français. », "Mit KI übersetzt? Ich prüfe das Französisch." It replaces "Your texts, in polished French."
+- The introduction says what is on offer: from a simple check to a full rewrite, or a translation from scratch.
+- Among the services, revision now comes first, followed by post-editing and translation. Revision speaks to people who have translated a text with AI and want it checked against the original.
+- The descriptions shown by search engines follow the new message. The page titles stay the same.
+- On phones, the slogan fits on two lines.
+
+### Added
+
+- On the contact page, the list of what helps to make an accurate quote now includes the AI translation, if there is one.
+- The project now holds the texts and pictures for the Facebook page (`social-media/facebook/`). They are not part of the website.
+
 ## 2.1.0 — 2026-12-30
 
 ### Added
