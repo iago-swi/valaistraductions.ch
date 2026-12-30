@@ -2,6 +2,25 @@
 
 Newest first. The rules are in [VERSIONING.md](VERSIONING.md).
 
+## 2.0.1 — 2026-12-30
+
+### Fixed
+
+- A visitor who arrives without `https` or without `www` is now sent to `https://www.valaistraductions.ch`. Until now the site could still be read without `https`, and with or without `www`.
+- On the bloopers pages, a screenshot that is already shown at its full size is no longer a link that does nothing.
+
+### Changed
+
+- On the bloopers pages, a line under each reduced screenshot says that it can be enlarged.
+- The three heaviest screenshots of the bloopers are much lighter: the French page loads about 430 KB less.
+- The titles of the three home pages start with the speciality instead of the name, and their descriptions are shorter: search engines no longer cut off the speciality.
+- The bloopers no longer carry dates.
+- In French, the colon and the quotation marks (« ») take the thin space, like `?`, `!` and `;`.
+- "Reviser" and "Revisor" replace "proofreader" and "Korrektor" on the English and German "About" pages.
+- The contact form stops sending after 10 messages in an hour or 40 in a day, and then shows the e-mail address instead. A message sent less than three seconds after the page was opened is marked as doubtful, like one that fills the hidden trap field; doubtful messages may use only half of these places.
+- After a new version, browsers load the new styles at once instead of up to a day later.
+- Three security settings: the pages load and run only what comes from the site itself, cannot be shown inside another site, and never ask for the camera, the microphone or the location.
+
 ## 2.0.0 — 2026-12-30
 
 The site rebuilt without WordPress. It keeps the look of the old site and its content, in a lighter and faster form. Version 1 was the WordPress site, online from 2019.
