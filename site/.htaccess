@@ -1,0 +1,70 @@
+# Pas de liste de fichiers, et /contact ne doit pas être pris pour contact.php
+Options -Indexes -MultiViews
+
+RewriteEngine On
+RewriteBase /
+
+# ── https et www ─────────────────────────────────────────────────────────────
+# À activer seulement si l'hébergeur ne le fait pas déjà (sinon : boucle de redirections).
+# RewriteCond %{HTTPS} off [OR]
+# RewriteCond %{HTTP_HOST} !^www\. [NC]
+# RewriteRule ^ https://www.valaistraductions.ch%{REQUEST_URI} [R=301,L]
+
+# ── Langue du visiteur (page d'entrée seulement) ─────────────────────────────
+# Navigateur en français → /fr/ ; en allemand → /de/ ; tous les autres → /en/.
+# 302 et non 301, pour que le navigateur ne retienne pas ce choix pour toujours.
+RewriteCond %{REQUEST_URI} ^/?$
+RewriteCond %{HTTP:Accept-Language} ^fr [NC]
+RewriteRule ^ /fr/ [R=302,L,E=LANGPICK:1]
+
+RewriteCond %{REQUEST_URI} ^/?$
+RewriteCond %{HTTP:Accept-Language} ^de [NC]
+RewriteRule ^ /de/ [R=302,L,E=LANGPICK:1]
+
+RewriteCond %{REQUEST_URI} ^/?$
+RewriteRule ^ /en/ [R=302,L,E=LANGPICK:1]
+
+# ── Anciennes adresses du site WordPress ─────────────────────────────────────
+# Les liens existants et les résultats des moteurs de recherche continuent de fonctionner.
+# Anglais (l'ancien site avait l'anglais à la racine)
+RewriteRule ^about/?$ /en/about.html [R=301,L]
+RewriteRule ^contact/?$ /en/contact.html [R=301,L]
+RewriteRule ^(betisier|blog|category|author)(/.*)?$ /en/bloopers.html [R=301,L]
+RewriteRule ^project(/.*)?$ /en/about.html#assignments [R=301,NE,L]
+RewriteRule ^(never-twice-without-thrice|the-microsoft-fondue|continental-drift|a-long-awaited-software-change)/?$ /en/bloopers.html#$1 [R=301,NE,L]
+
+# Français
+RewriteRule ^fr/a-propos/?$ /fr/a-propos.html [R=301,L]
+RewriteRule ^fr/contact-fr/?$ /fr/contact.html [R=301,L]
+RewriteRule ^fr/(bloopers-betisier-fr|blog|category|author)(/.*)?$ /fr/betisier.html [R=301,L]
+RewriteRule ^fr/project(/.*)?$ /fr/a-propos.html#mandats [R=301,NE,L]
+RewriteRule ^fr/(jamais-deux-sans-trois|la-fondue-microsoft|lieux-de-cul|specialiste-pokemon)/?$ /fr/betisier.html#$1 [R=301,NE,L]
+
+# ── Page des adresses introuvables ───────────────────────────────────────────
+ErrorDocument 404 /404.html
+
+# ── En-têtes ─────────────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  # La page d'entrée dépend de la langue du navigateur : les caches doivent le savoir.
+  Header always set Vary "Accept-Language" env=LANGPICK
+</IfModule>
+
+# ── Cache du navigateur ──────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType text/css "access plus 1 day"
+  ExpiresByType text/javascript "access plus 1 day"
+  ExpiresByType application/javascript "access plus 1 day"
+</IfModule>
+
+# ── Compression ──────────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml application/xml
+</IfModule>

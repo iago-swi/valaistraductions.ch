@@ -16,9 +16,10 @@ Published releases: <https://github.com/iago-swi/valaistraductions.ch/releases>
 
 Several changes published together are one version, numbered by the largest of them.
 
-Every change a visitor can notice gets a version: the pages, styles, scripts, images,
-`contact.php`, `.htaccess`. Changes to documentation only (`README.md`, this file, `docs/`,
-the `scrollcraft/` workspace, `.gitignore`) get no version, no tag and no release.
+Every change a visitor can notice gets a version: anything in `site/` (the pages, styles,
+scripts, images, `contact.php`, `.htaccess`). Changes to the rest only (`README.md`, this
+file, `PROJECT_STRUCTURE.md`, `assets/`, `archive/`, `.gitignore`) get no version, no tag
+and no release.
 
 The tag is `vX.Y.Z`. A pushed tag is never moved or deleted. A mistake is corrected with a
 new version.
@@ -40,9 +41,11 @@ pull request"**, stop after step 4 and give the link.
    git switch -c release/site-v1.1.0
    ```
 
-2. For a version, add a section at the top of `CHANGELOG.md`, with the date and the headings
-   that apply: `Added`, `Changed`, `Fixed`, `Removed`. Write it for visitors and for the
-   owner, in plain language.
+2. For a version, write the new number in the footer of every page in `site/` (the line
+   `valaistraductions.ch vX.Y.Z, YYYY`, with the year of the release), and add a section
+   at the top of `CHANGELOG.md`, with the date and the headings that apply: `Added`,
+   `Changed`, `Fixed`, `Removed`. Write it for visitors and for the owner, in plain
+   language.
 
 3. Commit on the branch, the changelog together with the change, under the owner's Git
    identity. The message is plain and carries no attribution lines (no `Co-Authored-By`,

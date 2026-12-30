@@ -2,80 +2,66 @@
 
 Site for [Valais Traductions](https://www.valaistraductions.ch) — Philippe Noth, freelance translator (German and English into French) in Guttet, Valais, Switzerland.
 
-Static, trilingual (FR / EN / DE), no framework, no build step. HTML and CSS, a small scroll engine, a page script, and one PHP script for the contact form. It replaces the former WordPress site.
+Static, in three languages (French, English, German), with no framework and no build step: HTML, one stylesheet, one small script, and one PHP script for the contact form. It replaces the former WordPress site and keeps its look: the logo, the black and grey mountain skyline with its small Swiss flag, the photographs, white, black and the red of the Valais.
 
-## Screenshots
+## Folders
 
-<p align="center">
-  <img src="docs/screenshots/desktop-home.png" alt="Desktop view of the home page: the cold side of the pass at blue hour" width="90%">
-</p>
-
-<p align="center">
-  <img src="docs/screenshots/mobile-home.png" alt="Mobile view of the home page" width="32%">
-  &nbsp;&nbsp;
-  <img src="docs/screenshots/desktop-crossing.png" alt="The far side of the pass at first light, with the paragraph translated into French" width="60%">
-</p>
-
-## Structure
+How the project is organised is described in [PROJECT_STRUCTURE.md](PROJECT_STRUCTURE.md) (in French). In short:
 
 ```
-/
-├── index.html          # Fallback redirect (browser language → fr/, de/ or en/)
-├── .htaccess           # Apache: language redirect, old WordPress addresses, 404
-├── 404.html
-├── contact.php         # Contact form handler (sends an e-mail)
-├── assets/             # Favicons (kept from the old site)
-├── css/
-│   ├── scrollcraft.css # Scroll engine floor (third-party, do not edit)
-│   └── style.css       # The site's own styles, design tokens at the top
-├── js/
-│   ├── scrollcraft.js  # Scroll engine (third-party, do not edit)
-│   └── script.js       # Home page behaviour: translation on scroll, Swiss/French switch, form
-├── images/             # Logo, hero planes, photographs, portrait, book covers, bêtisier screenshots
-├── fr/  en/  de/       # One folder per language, mirrored content
-│   ├── index.html      # Home page
-│   └── betisier.html   # Bêtisier / Bloopers / Stilblüten
-├── docs/
-│   └── screenshots/    # Screenshots for this README (not deployed)
-└── scrollcraft/        # Design workspace: brief, prototype, plane-cutting script (not deployed)
+site/        The website. This folder, and only this one, goes on the server.
+assets/      Source material, untouched: the images of the WordPress site, the designer's logo files
+             and brand guideline (logo Dario/), photos of the car lettering. Kept on the owner's
+             computer, not in this repository.
+archive/     What is no longer used (see archive/LISEZ-MOI.txt).
 ```
 
-Text changes must be made in all three language folders.
+Inside `site/`:
+
+```
+index.html      Entry page: sends the visitor to fr/, en/ or de/
+404.html        Page for addresses that do not exist
+.htaccess       Apache: language of the entry page, old WordPress addresses, 404, cache
+contact.php     Contact form handler (sends an e-mail)
+robots.txt      For search engines
+sitemap.xml     List of the twelve pages, with their versions in the other languages
+fr/             index.html  betisier.html     a-propos.html   contact.html  mentions-legales.html
+en/             index.html  bloopers.html     about.html      contact.html  legal-notice.html
+de/             index.html  stilblueten.html  ueber-mich.html kontakt.html  impressum.html
+css/style.css   All styles; colours, fonts and sizes are at the top
+js/script.js    Skyline movement on scroll, screenshot zoom, contact form
+fonts/          EB Garamond, Lato (regular, semibold, italic) and a one-character font for the
+                French thin no-break space, all served from the site itself
+images/         Logo (vector), skyline, flag and bouquetin, photographs, bloopers screenshots
+```
+
+The same page exists in each language folder. A change to a text, to the header or to the footer has to be made in all three. The footer of every page carries the version (`valaistraductions.ch vX.Y.Z, YYYY`).
 
 ## Design
 
-Dark, alpine, quiet: charcoal ground, bone and dust text, Cormorant Garamond for display and Inter for running text, in the family of noth.ch. The only accent is the red of the logo's three stars (`#E30613`).
-
-The home page opens on one pinned scene, the crossing:
-
-1. The cold side of a pass at blue hour. One photograph cut into four planes (`images/dusk-plate.webp`, `dusk-r3`, `dusk-r2`, `dusk-r1`) that slide apart as the page approaches the nearest ridge.
-2. The ridge fills the frame, then drops away on the far side: a Valais village at first light (`images/dawn.webp`).
-3. Meanwhile a paragraph turns from German (English on the English page) into French, one segment at a time, driven by scroll.
-
-After that the page is plain: services, a sideways rail of subjects, a Switzerland / France switch whose choice is carried into the contact form, the portrait, the form, and the valley in daylight.
-
-With `prefers-reduced-motion`, nothing travels: the two sides cross-fade and the paragraph shows source and translation together. Without JavaScript all text is visible in place.
-
-The mountain, village and subject photographs were generated (kie.ai); the portrait is a real photograph. The brief and the rationale are in `scrollcraft/builds/valais-traductions/BRIEF.md`.
+- **The skyline.** The banner of the old site was redrawn as two vector layers (`images/crete-avant.svg`, `images/crete-arriere.svg`), with the flag as a separate image and, next to it, the bouquetin of the car lettering (`images/bouquetin.svg`, taken from the designer's PDF). It sits under the header of every page and drifts slowly while the page scrolls, the back ridge more slowly than the front one. Every black area starts with it. With "reduce motion" switched on in the visitor's system, it stays still.
+- **Colours.** White, black, the grey of the back ridge, and the red of the three stars in the logo (`#E30613`), used for buttons, the current page in the menu and the star in front of each service.
+- **Logo.** `images/logo.svg` and `images/logo-blanc.svg` come straight from the designer's vector files, so they stay sharp at any size.
+- **Type.** EB Garamond for titles and introductions, Lato (the font of the brand guideline) for running text. `fonts/espace-fine.woff2` holds a single character: the thin no-break space that French puts before `?`, `!` and `;`. Lato's own is as wide as a normal space.
+- **Photographs.** The service, assignment and bloopers photographs are the stock images of the old site. The four "Fields" photographs on the home page (`images/domaine-*.webp`) were generated for the November 2026 attempt and are reused from the archive. The book photograph on the "About" page (`images/livres.webp`) comes from noth.ch.
+- **Contact.** E-mail is the main channel (`contact@valaistraductions.ch`). The phone number only appears inside the postal address.
 
 ## Running locally
 
 ```powershell
-php -S localhost:8124
+php -S localhost:8124 -t site
 ```
 
-Then open <http://localhost:8124>. The contact form needs a mail server, so locally it shows its error message.
+Then open <http://localhost:8124>. The contact form needs a mail server, so locally it answers with its error message. PHP's own server ignores `.htaccess`: the language redirect, the old addresses and the 404 page only work on the real host.
 
-To retake the screenshots above while that server runs (Node and `playwright-core` are only needed for this):
+## Putting it online
 
-```powershell
-cd scrollcraft/builds/valais-traductions
-npm install
-node lab/doc_shots.mjs
-```
+Copy the **contents** of `site/` to the web root of an Apache host with PHP. Nothing else from the project goes on the server.
 
-## Deploying
+The contact form sends to `contact@valaistraductions.ch` (`MAIL_TO` at the top of `site/contact.php`). Before going live, check `MAIL_FROM` just below it: it must be an address of the hosting domain. If the host does not already send visitors to `https://www.`, switch on the three commented lines near the top of `site/.htaccess`.
 
-Copy the contents of this folder to the web root of an Apache host with PHP, without `scrollcraft/`, `docs/`, `.env` and `.git`. Before going live, check the two addresses at the top of `contact.php` (`MAIL_TO`, `MAIL_FROM`).
+The legal notice says that the site and the mailbox are hosted in Switzerland by Infomaniak. If the host or the mail provider changes, that page has to be updated in the three languages.
 
 `.htaccess` redirects the old WordPress addresses (`/about/`, `/fr/a-propos/`, the blog posts, …) to their new place, so existing links and search results keep working.
+
+Versions and release notes: see [VERSIONING.md](VERSIONING.md) and [CHANGELOG.md](CHANGELOG.md).

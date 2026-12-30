@@ -5,14 +5,20 @@ desktop.ini
 # Local only: Claude settings
 .claude/
 
+# Source material (the designer's files, originals, photographs): stays on the owner's computer
+/assets/
+
 # Secrets (API keys): never commit
 .env
 
-# Scroll-craft workspace: generated originals, screenshots and tooling stay local
-scrollcraft/builds/*/out/
-scrollcraft/builds/*/node_modules/
-scrollcraft/builds/*/lab/*
-!scrollcraft/builds/*/lab/*.py
-!scrollcraft/builds/*/lab/*.sh
-!scrollcraft/builds/*/lab/*.mjs
-scrollcraft/lab/
+# Archived scroll-craft workspace: generated originals, screenshots and tooling stay local
+archive/*/scrollcraft/builds/*/out/
+archive/*/scrollcraft/builds/*/node_modules/
+archive/*/scrollcraft/builds/*/lab/*
+!archive/*/scrollcraft/builds/*/lab/*.py
+!archive/*/scrollcraft/builds/*/lab/*.sh
+!archive/*/scrollcraft/builds/*/lab/*.mjs
+archive/*/scrollcraft/lab/
+
+# Design checker: its cache stays local (its config.json is shared)
+.impeccable/hook.cache.json
