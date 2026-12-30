@@ -42,10 +42,12 @@ pull request"**, stop after step 4 and give the link.
    ```
 
 2. For a version, write the new number in the footer of every page in `site/` (the line
-   `valaistraductions.ch vX.Y.Z, YYYY`, with the year of the release), and add a section
-   at the top of `CHANGELOG.md`, with the date and the headings that apply: `Added`,
-   `Changed`, `Fixed`, `Removed`. Write it for visitors and for the owner, in plain
-   language.
+   `valaistraductions.ch vX.Y.Z, YYYY`, with the year of the release) and in the address
+   of the stylesheet and of the script (`style.css?v=X.Y.Z` and `script.js?v=X.Y.Z`, in
+   every page, in `404.html` and in `contact.php`), so that browsers load the new files
+   at once. Then add a section at the top of `CHANGELOG.md`, with the date and the
+   headings that apply: `Added`, `Changed`, `Fixed`, `Removed`. Write it for visitors and
+   for the owner, in plain language.
 
 3. Commit on the branch, the changelog together with the change, under the owner's Git
    identity. The message is plain and carries no attribution lines (no `Co-Authored-By`,

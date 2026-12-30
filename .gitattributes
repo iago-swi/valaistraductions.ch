@@ -1,0 +1,3 @@
+# Text files keep Unix line endings in the working copy as well, so that what is uploaded
+# to the server is byte for byte what the repository holds.
+* text=auto eol=lf
