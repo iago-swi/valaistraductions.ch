@@ -441,6 +441,38 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 @media (max-width: 30rem) { .foot__grid { grid-template-columns: 1fr; } }
 @media (pointer: coarse) { .foot li a, .foot address a { padding-block: 0.6rem; } }
 
+/* ── Mesure d'audience : bandeau de consentement ────────────────────────── */
+/* Créé par js/mesure.js. Collé au bas de l'écran sans bloquer la page ; la page garde en bas
+   une marge de sa hauteur (--consent-h), pour qu'il ne cache rien. Les deux boutons ont le
+   même poids : refuser est aussi facile qu'accepter. */
+
+body { padding-bottom: var(--consent-h, 0px); }
+/* Au clavier, un élément qui reçoit le focus s'arrête au-dessus du bandeau, pas dessous */
+html { scroll-padding-bottom: var(--consent-h, 0px); }
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--paper); color: var(--text); border-top: 2px solid var(--ink); box-shadow: 0 -0.5rem 1.5rem rgba(0, 0, 0, 0.14); }
+/* Le bandeau reçoit le focus quand on le rouvre : le contour reste à l'intérieur de l'écran */
+.consent:focus-visible { outline-offset: -4px; border-radius: 0; }
+.consent__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem 2.5rem; padding-block: 1.1rem; }
+.consent__text { flex: 1 1 22rem; max-width: 62ch; font-size: 1rem; line-height: 1.45; }
+.consent__text a { font-weight: 600; color: var(--ink); white-space: nowrap; text-decoration-color: var(--valais); text-decoration-thickness: 2px; text-underline-offset: 0.3em; }
+.consent__text a:hover { color: var(--link-hover); }
+.consent__now { display: block; margin-top: 0.3rem; color: var(--muted); font-size: 0.9375rem; }
+.consent__actions { display: flex; gap: 0.75rem; }
+.consent button {
+  min-width: 8rem; min-height: 2.75rem; padding: 0.7rem 1.25rem;
+  background: var(--paper); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 2px; cursor: pointer;
+  font: 600 1rem/1.2 var(--sans); transition: background-color 0.15s ease, color 0.15s ease;
+}
+.consent button:hover { background: var(--ink); color: var(--on-dark); }
+@media (max-width: 34rem) {
+  .consent__actions { width: 100%; }
+  .consent button { flex: 1; min-width: 0; }
+}
+
+/* Le lien « Cookies » du pied de page : un bouton qui a l'allure des liens voisins */
+.foot__cookies { margin-left: auto; padding: 0.3rem 0; background: none; border: 0; border-radius: 2px; color: var(--on-dark); font: inherit; cursor: pointer; }
+.foot__cookies:hover { text-decoration: underline; }
+
 /* ── Mentions légales ───────────────────────────────────────────────────── */
 
 .legal { max-width: 39rem; }
@@ -461,7 +493,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 }
 
 @media print {
-  .ridge, .nav, .lang, .actions .btn, .skip, .foot__brand img, .foot__social, .form { display: none; }
+  .ridge, .nav, .lang, .actions .btn, .skip, .foot__brand img, .foot__social, .form, .consent, .foot__cookies { display: none; }
   .ground, .foot, .foot__proz { background: none; }
+  body { padding-bottom: 0; }
   .ground, .ground h2, .ground .more, .ground .mail, .foot, .foot a { color: #000; }
 }

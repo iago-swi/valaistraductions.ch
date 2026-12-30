@@ -2,6 +2,19 @@
 
 Newest first. The rules are in [VERSIONING.md](VERSIONING.md).
 
+## 2.1.0 — 2026-12-30
+
+### Added
+
+- The site can measure its traffic with Google Analytics, only for visitors who agree. On a first visit, a banner at the bottom of the page asks; "Accept" and "Decline" carry the same weight. Without agreement, nothing is loaded from Google and no cookie is set.
+- A "Cookies" link in the footer of every page reopens the choice, which is kept for six months. A browser that asks not to be tracked is taken as a refusal, without a banner. A choice made in one tab applies at once to the other open pages of the site.
+- The legal notice explains the measurement in the three languages: what Google receives, for how long, and how to change one's mind.
+
+### Changed
+
+- The redirect to `https://www.valaistraductions.ch` is now permanent. It was temporary in 2.0.1, until it had been checked on the host.
+- The security settings now admit the Google addresses that Google Analytics needs. Nothing else is loaded from outside the site.
+
 ## 2.0.1 — 2026-12-30
 
 ### Fixed
