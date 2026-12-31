@@ -1,5 +1,6 @@
 // Valais Traductions — trois petits comportements. Sans ce script, tout le
-// contenu reste lisible et le formulaire fonctionne quand même.
+// contenu reste lisible ; seul le formulaire de contact en a besoin (la page
+// donne alors l'adresse e-mail).
 
 (function () {
   'use strict';
@@ -97,23 +98,62 @@
   }
 
   // 3. Contact : envoi sans quitter la page, avec un message clair.
+  //    contact.php n'accepte un message qu'accompagné d'un jeton qu'il a délivré lui-même
+  //    quelques secondes plus tôt. La page le demande dès son ouverture ; un robot qui écrit
+  //    directement à contact.php, sans ouvrir la page, n'en a pas.
   var form = document.querySelector('[data-contact-form]');
   if (form && window.fetch) {
     var status = form.querySelector('.status');
     var button = form.querySelector('button[type="submit"]');
     var say = function (state, text) { status.dataset.state = state; status.textContent = text; };
-    var opened = Date.now();
+    var wait = function (ms) { return new Promise(function (go) { setTimeout(go, ms); }); };
+
+    // Une demande qui reste sans réponse est abandonnée après un délai : le visiteur voit
+    // alors le message d'erreur, avec l'adresse e-mail, plutôt qu'un envoi qui ne finit pas.
+    var ask = function (url, options, seconds) {
+      if (!window.AbortController) return fetch(url, options);
+      var stop = new AbortController();
+      var timer = setTimeout(function () { stop.abort(); }, seconds * 1000);
+      options.signal = stop.signal;
+      return fetch(url, options).then(
+        function (answer) { clearTimeout(timer); return answer; },
+        function (error) { clearTimeout(timer); throw error; }
+      );
+    };
+
+    var token = '';
+    var askToken = function () {
+      return ask(form.action + '?jeton=1', { headers: { Accept: 'application/json' }, cache: 'no-store' }, 8)
+        .then(function (answer) { return answer.json(); })
+        .then(function (data) { token = data.jeton || ''; })
+        .catch(function () { token = ''; });      // sans jeton, contact.php refuse et on réessaie plus bas
+    };
+    var ready = askToken();
+
+    var send = function () {
+      var fields = new FormData(form);
+      fields.append('vt_token', token);
+      return ask(form.action, { method: 'POST', body: fields, headers: { Accept: 'application/json' } }, 25)
+        .then(function (answer) { return answer.json(); });
+    };
+
+    // La page est livrée avec le bouton inactif et une ligne qui donne l'adresse e-mail, pour
+    // le visiteur chez qui ce script ne tourne pas. Ici, il tourne : on rend le formulaire.
+    button.disabled = false;
+    status.textContent = '';
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
       button.disabled = true;
       say('sending', form.dataset.sending);
-      // Le temps passé sur la page, en secondes entières : un envoi en moins de trois secondes est
-      // signalé comme douteux par contact.php (il part quand même).
-      var fields = new FormData(form);
-      fields.append('vt_t', String(Math.floor((Date.now() - opened) / 1000)));
-      fetch(form.action, { method: 'POST', body: fields, headers: { Accept: 'application/json' } })
-        .then(function (answer) { return answer.json(); })
+      ready.then(send)
+        .then(function (data) {
+          // Jeton refusé : trop récent (formulaire envoyé en moins de trois secondes), périmé
+          // (page restée ouverte des heures) ou jamais reçu. On en demande un autre, on attend
+          // qu'il soit accepté et on renvoie le message, une seule fois.
+          if (data.result !== 'token') return data;
+          return askToken().then(function () { return wait(3500); }).then(send);
+        })
         .then(function (data) {
           if (!data.ok) throw new Error('not sent');
           form.reset();
