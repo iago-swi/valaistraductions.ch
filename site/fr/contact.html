@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/lato.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=2.2.0">
+<link rel="stylesheet" href="../css/style.css?v=2.2.1">
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
@@ -80,6 +80,7 @@
             data-error="Le message n’a pas pu être envoyé. Écrivez-moi à contact@valaistraductions.ch."
             data-sending="Envoi en cours…">
         <input type="hidden" name="lang" value="fr">
+        <noscript><p class="form__note">Ce formulaire ne fonctionne pas sans JavaScript, qui est désactivé dans votre navigateur. Écrivez-moi plutôt à <a href="mailto:contact@valaistraductions.ch">contact@valaistraductions.ch</a>.</p></noscript>
         <div class="hp" aria-hidden="true">
           <label for="vt-check">—</label>
           <input type="text" id="vt-check" name="vt_check" tabindex="-1" autocomplete="off">
@@ -113,8 +114,8 @@
           <textarea id="message" name="message" required maxlength="5000"></textarea>
         </div>
         <div class="form__foot">
-          <button class="btn" type="submit">Envoyer</button>
-          <p class="status" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit" disabled>Envoyer</button>
+          <p class="status" role="status" aria-live="polite">Si ce bouton reste inactif, écrivez-moi à <a href="mailto:contact@valaistraductions.ch">contact@valaistraductions.ch</a>.</p>
         </div>
         <p class="form__note">Le formulaire m’envoie votre message par e-mail. Rien n’est enregistré sur le site. <a href="mentions-legales.html">Protection des données</a></p>
       </form>
@@ -154,11 +155,11 @@
         </p>
       </div>
     </div>
-    <p class="foot__legal"><span>valaistraductions.ch v2.2.0, 2026</span> <a href="mentions-legales.html">Mentions légales</a></p>
+    <p class="foot__legal"><span>valaistraductions.ch v2.2.1, 2026</span> <a href="mentions-legales.html">Mentions légales</a></p>
   </div>
 </footer>
 
-<script src="../js/script.js?v=2.2.0" defer></script>
-<script src="../js/mesure.js?v=2.2.0" defer></script>
+<script src="../js/script.js?v=2.2.1" defer></script>
+<script src="../js/mesure.js?v=2.2.1" defer></script>
 </body>
 </html>

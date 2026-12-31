@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
 <link rel="preload" href="../fonts/eb-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../fonts/lato.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=2.2.0">
+<link rel="stylesheet" href="../css/style.css?v=2.2.1">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -80,6 +80,7 @@
             data-error="Die Nachricht konnte nicht gesendet werden. Schreiben Sie mir bitte an contact@valaistraductions.ch."
             data-sending="Wird gesendet…">
         <input type="hidden" name="lang" value="de">
+        <noscript><p class="form__note">Dieses Formular funktioniert nicht ohne JavaScript, das in Ihrem Browser ausgeschaltet ist. Schreiben Sie mir bitte an <a href="mailto:contact@valaistraductions.ch">contact@valaistraductions.ch</a>.</p></noscript>
         <div class="hp" aria-hidden="true">
           <label for="vt-check">—</label>
           <input type="text" id="vt-check" name="vt_check" tabindex="-1" autocomplete="off">
@@ -113,8 +114,8 @@
           <textarea id="message" name="message" required maxlength="5000"></textarea>
         </div>
         <div class="form__foot">
-          <button class="btn" type="submit">Senden</button>
-          <p class="status" role="status" aria-live="polite"></p>
+          <button class="btn" type="submit" disabled>Senden</button>
+          <p class="status" role="status" aria-live="polite">Bleibt diese Schaltfläche inaktiv, schreiben Sie mir bitte an <a href="mailto:contact@valaistraductions.ch">contact@valaistraductions.ch</a>.</p>
         </div>
         <p class="form__note">Das Formular sendet mir Ihre Nachricht per E-Mail. Auf der Website wird nichts gespeichert. <a href="impressum.html">Datenschutz</a></p>
       </form>
@@ -154,11 +155,11 @@
         </p>
       </div>
     </div>
-    <p class="foot__legal"><span>valaistraductions.ch v2.2.0, 2026</span> <a href="impressum.html">Impressum</a></p>
+    <p class="foot__legal"><span>valaistraductions.ch v2.2.1, 2026</span> <a href="impressum.html">Impressum</a></p>
   </div>
 </footer>
 
-<script src="../js/script.js?v=2.2.0" defer></script>
-<script src="../js/mesure.js?v=2.2.0" defer></script>
+<script src="../js/script.js?v=2.2.1" defer></script>
+<script src="../js/mesure.js?v=2.2.1" defer></script>
 </body>
 </html>

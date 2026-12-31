@@ -2,6 +2,15 @@
 
 Newest first. The rules are in [VERSIONING.md](VERSIONING.md).
 
+## 2.2.1 — 2026-12-31
+
+### Changed
+
+- The contact form is protected against automatic spam. A message is accepted only when it comes from the contact page itself, opened at least three seconds earlier: a robot that reads the page and writes straight to the script behind the form, as the two spams of 31 December did, is turned away. A robot that drives a real browser still gets through.
+- A message that looks like spam is still delivered, with "[Indésirable ?]" at the start of its subject, so that the mailbox can sort it. Several signs have to add up: a throwaway link, the vocabulary of the spams received, a subject in capitals that promises dollars, no type of work ticked. A link on its own, or a budget in francs, does not count against a client. Nothing is thrown away because of what it says.
+- The form now needs JavaScript. Without it the send button stays inactive and the page gives the e-mail address.
+- If the server does not answer, the form stops waiting after 25 seconds and shows the e-mail address, instead of showing "Sending…" for ever.
+
 ## 2.2.0 — 2026-12-30
 
 ### Changed
